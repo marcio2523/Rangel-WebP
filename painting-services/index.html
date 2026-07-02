@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painted by Rangel | Premium Painting & Exterior Cleaning | Tauranga & Bay of Plenty</title>
+    <meta name="description" content="Professional interior/exterior painting, roof maintenance, GIB fixing, house washing, and driveway cleaning in Tauranga, Mount Maunganui, Papamoa, and the Bay of Plenty. Request your free quote today!">
+    
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Prevent automatic browser scroll restoration and page jumping on load -->
+    <script>
+        // Set scroll restoration to manual immediately to block browser cache
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        // Check if there is a hash in the URL (e.g. #contact) and save it, but remove it from the page load scroll target
+        let savedHash = '';
+        if (window.location.hash) {
+            savedHash = window.location.hash;
+            // Temporarily replace hash in the history state without triggering page scroll
+            try {
+                history.replaceState(null, null, ' ');
+            } catch (e) {
+                // Fail-safe
+            }
+        }
+
+        // Force scroll to top immediately
+        window.scrollTo(0, 0);
+
+        // Keep locking scroll to top for the first 1000ms to override any late-loading layout shifts
+        let scrollLockInterval = setInterval(function() {
+            window.scrollTo(0, 0);
+        }, 10);
+
+        // Function to release scroll lock immediately when the user interacts
+        function releaseScrollLock() {
+            clearInterval(scrollLockInterval);
+            window.removeEventListener('touchstart', releaseScrollLock);
+            window.removeEventListener('click', releaseScrollLock);
+            window.removeEventListener('wheel', releaseScrollLock);
+            window.removeEventListener('keydown', releaseScrollLock);
+            
+            // Restore the hash in the URL bar for visual consistency without scrolling the page
+            if (savedHash) {
+                try {
+                    history.replaceState(null, null, savedHash);
+                } catch (e) {
+                    // Fail-safe
+                }
+            }
+        }
+
+        // Listen for any user input to release the scroll lock
+        window.addEventListener('touchstart', releaseScrollLock, { passive: true });
+        window.addEventListener('click', releaseScrollLock);
+        window.addEventListener('wheel', releaseScrollLock, { passive: true });
+        window.addEventListener('keydown', releaseScrollLock);
+
+        // Always release lock after 1.2 seconds anyway as a fallback
+        setTimeout(releaseScrollLock, 1200);
+    </script>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo-img-link">
+                <img src="assets/new_logo.jpg" alt="Painted by Rangel" class="logo-img">
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="tel:0211547964" class="nav-phone-mobile-menu"><i class="fa-solid fa-phone"></i> 021 154 7964</a>
+                <a href="#contact" class="nav-btn-mobile">Contact Us</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="tel:0211547964" class="nav-phone">
+                    <i class="fa-solid fa-phone"></i> 021 154 7964
+                </a>
+                <a href="#contact" class="btn btn-primary nav-cta">Contact Us</a>
+            </div>
+            
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg" style="background-image: linear-gradient(to right, rgba(18, 22, 26, 0.95) 35%, rgba(18, 22, 26, 0.4) 65%, rgba(18, 22, 26, 0) 100%), url('assets/hero-bg.jpg');"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Premium Painting, Plastering & <br>Exterior Cleaning in <span class="text-gradient">Tauranga and the Bay of Plenty</span></h1>
+                <p class="hero-description">Dulux Accredited Painter since 2018 | Fully Insured | Site Safe Certified</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary btn-lg">Explore Services</a>
+                    <a href="#contact" class="btn btn-secondary btn-lg">Contact Us</a>
+                </div>
+            </div>
+
+            <div class="hero-badges-banner">
+                <div class="badge-item">
+                    <div class="badge-icon-dulux">
+                        <span class="dulux-hex">Dulux</span>
+                    </div>
+                    <div class="badge-text">
+                        <strong>DULUX ACCREDITED</strong>
+                        <span>PAINTER</span>
+                        <span class="blue-text">SINCE 2018</span>
+                    </div>
+                </div>
+                <div class="badge-divider"></div>
+                <div class="badge-item">
+                    <div class="badge-icon-check">
+                        <i class="fa-regular fa-circle-check"></i>
+                    </div>
+                    <div class="badge-text">
+                        <strong>EXPERIENCED</strong>
+                        <span>SINCE 2015</span>
+                        <span id="dynamic-experience-text" class="blue-text">OVER 11 YEARS EXP</span>
+                    </div>
+                </div>
+                <div class="badge-divider"></div>
+                <div class="badge-item">
+                    <div class="badge-icon-sitewise">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <div class="badge-text">
+                        <strong>SITEWISE</strong>
+                        <span class="green-text">GREEN &raquo;</span>
+                    </div>
+                </div>
+                <div class="badge-divider"></div>
+                <div class="badge-item">
+                    <div class="badge-icon-safe">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="badge-text">
+                        <strong>SITE SAFE</strong>
+                        <span>CERTIFIED</span>
+                    </div>
+                </div>
+                <div class="badge-divider"></div>
+                <div class="badge-item">
+                    <div class="badge-icon-ewp">EWP<span>&gt;</span></div>
+                    <div class="badge-text">
+                        <strong>LICENSED</strong>
+                        <span>OPERATOR</span>
+                    </div>
+                </div>
+                <div class="badge-divider"></div>
+                <div class="badge-item">
+                    <div class="badge-icon-insured">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div class="badge-text">
+                        <strong>FULLY</strong>
+                        <span>INSURED</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,88.43,26.85,152.42,44.37,222.93,57.77,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">What We Do</span>
+                <h2 class="section-title">Our Premium Services</h2>
+                <p class="section-subtitle">From precise interior finishes to complete exterior protection, we handle your project with unmatched care.</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Exterior Painting -->
+                <div class="service-card">
+                    <div class="service-img comparison-item">
+                        <div class="comparison-slider-inner">
+                            <!-- Before Image -->
+                            <div class="comparison-image comparison-before">
+                                <img src="assets/gallery-before.jpg" alt="Before Exterior Painting">
+                                <span class="comparison-label label-before">Before</span>
+                            </div>
+                            <!-- After Image -->
+                            <div class="comparison-image comparison-after">
+                                <img src="assets/gallery-after.jpg" alt="After Exterior Painting">
+                                <span class="comparison-label label-after">After</span>
+                            </div>
+                            <!-- Invisible slider input -->
+                            <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                            <!-- Handle -->
+                            <div class="comparison-handle">
+                                <div class="handle-line"></div>
+                                <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                                <div class="handle-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-brush"></i></div>
+                        <h3 class="service-title">Exterior Painting</h3>
+                        <p class="service-text">Protect your biggest asset from harsh weather elements. High-durability coatings for weatherboard, brick, plaster, and trim with comprehensive preparation.</p>
+                        <a href="#contact" class="service-link">Contact us <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Interior Painting -->
+                <div class="service-card">
+                    <div class="service-img comparison-item">
+                        <div class="comparison-slider-inner">
+                            <!-- Before Image -->
+                            <div class="comparison-image comparison-before">
+                                <img src="assets/interior-before.png" alt="Before Interior Painting">
+                                <span class="comparison-label label-before">Before</span>
+                            </div>
+                            <!-- After Image -->
+                            <div class="comparison-image comparison-after">
+                                <img src="assets/interior-after.png" alt="After Interior Painting">
+                                <span class="comparison-label label-after">After</span>
+                            </div>
+                            <!-- Invisible slider input -->
+                            <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                            <!-- Handle -->
+                            <div class="comparison-handle">
+                                <div class="handle-line"></div>
+                                <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                                <div class="handle-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-paint-roller"></i></div>
+                        <h3 class="service-title">Interior Painting</h3>
+                        <p class="service-text">Transform your living spaces with meticulous wall preparation, perfect edging, and premium low-VOC finishes that bring comfort and style to your home.</p>
+                        <a href="#contact" class="service-link">Contact us <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- GIB Fixing & Plastering -->
+                <div class="service-card">
+                    <div class="service-img comparison-item">
+                        <div class="comparison-slider-inner">
+                            <!-- Before Image -->
+                            <div class="comparison-image comparison-before">
+                                <img src="assets/gib-before.png" alt="Before GIB Plastering">
+                                <span class="comparison-label label-before">Before</span>
+                            </div>
+                            <!-- After Image -->
+                            <div class="comparison-image comparison-after">
+                                <img src="assets/gib-after.png" alt="After GIB Plastering">
+                                <span class="comparison-label label-after">After</span>
+                            </div>
+                            <!-- Invisible slider input -->
+                            <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                            <!-- Handle -->
+                            <div class="comparison-handle">
+                                <div class="handle-line"></div>
+                                <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                                <div class="handle-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-fill-drip"></i></div>
+                        <h3 class="service-title">GIB Fixing & Plastering</h3>
+                        <p class="service-text">Flawless plastering and drywall installation. We fix dents, cracks, and install new GIB boards to ensure your walls are perfectly smooth before painting.</p>
+                        <a href="#contact" class="service-link">Contact us <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Roof Painting & Maintenance -->
+                <div class="service-card">
+                    <div class="service-img stage-3-card">
+                        <div class="stage-3-container">
+                            <!-- Stage Images -->
+                            <div class="stage-image active" data-stage="before">
+                                <img src="assets/roof-stage-before.jpg" alt="Roof Before Restoration">
+                                <span class="stage-label">Before</span>
+                            </div>
+                            <div class="stage-image" data-stage="cleaned">
+                                <img src="assets/roof-stage-cleaned.jpg" alt="Roof After Cleaning">
+                                <span class="stage-label">Cleaned</span>
+                            </div>
+                            <div class="stage-image" data-stage="painted">
+                                <img src="assets/roof-stage-painted.jpg" alt="Roof After Painting">
+                                <span class="stage-label">Painted</span>
+                            </div>
+                            
+                            <!-- Navigation Tabs -->
+                            <div class="stage-tabs">
+                                <button class="stage-tab-btn active" data-target="before">Before</button>
+                                <button class="stage-tab-btn" data-target="cleaned">Cleaned</button>
+                                <button class="stage-tab-btn" data-target="painted">Painted</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-house-chimney-crack"></i></div>
+                        <h3 class="service-title">Roof Painting & Maintenance</h3>
+                        <p class="service-text">Prevent corrosion and leaks. We treat rust, replace critical screws, apply anti-corrosive primer, and coat with high-performance roofing membrane.</p>
+                        <a href="#contact" class="service-link">Contact us <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- House Washing & Mould Treatment -->
+                <div class="service-card">
+                    <div class="service-img comparison-item">
+                        <div class="comparison-slider-inner">
+                            <!-- Before Image -->
+                            <div class="comparison-image comparison-before">
+                                <img src="assets/wash-after.jpg" alt="After House Washing">
+                                <span class="comparison-label label-before">Before</span>
+                            </div>
+                            <!-- After Image -->
+                            <div class="comparison-image comparison-after">
+                                <img src="assets/wash-before.png" alt="Before House Washing">
+                                <span class="comparison-label label-after">After</span>
+                            </div>
+                            <!-- Invisible slider input -->
+                            <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                            <!-- Handle -->
+                            <div class="comparison-handle">
+                                <div class="handle-line"></div>
+                                <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                                <div class="handle-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-shower"></i></div>
+                        <h3 class="service-title">House Washing & Mould Treatment</h3>
+                        <p class="service-text">Remove mould, dirt, and salt spray build-up. Safe soft-wash cleaning techniques to refresh cladding, gutters, and eaves without damaging the paintwork.</p>
+                        <a href="#contact" class="service-link">Contact us <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Metal / Joinery Spray Painting -->
+                <div class="service-card">
+                    <div class="service-img comparison-item">
+                        <div class="comparison-slider-inner">
+                            <!-- Before Image -->
+                            <div class="comparison-image comparison-before">
+                                <img src="assets/joinery-before-2.jpg" alt="Before Metal Joinery Painting">
+                                <span class="comparison-label label-before">Before</span>
+                            </div>
+                            <!-- After Image -->
+                            <div class="comparison-image comparison-after">
+                                <img src="assets/joinery-after-2.jpg" alt="After Metal Joinery Painting">
+                                <span class="comparison-label label-after">After</span>
+                            </div>
+                            <!-- Invisible slider input -->
+                            <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                            <!-- Handle -->
+                            <div class="comparison-handle">
+                                <div class="handle-line"></div>
+                                <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                                <div class="handle-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-water"></i></div>
+                        <h3 class="service-title">Metal / Joinery Spray Painting</h3>
+                        <p class="service-text">High-performance protective coatings and spray finishing for metal cladding, joinery, garage doors, and commercial fabrications.</p>
+                        <a href="#contact" class="service-link">Contact us <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Professional Equipment & Safety Section -->
+    <section class="equipment-section">
+        <div class="section-container">
+            <div class="grid-two-cols align-center">
+                <div class="equipment-image" style="background-image: url('assets/commercial-safety.jpg');">
+                    <div class="equipment-badge">
+                        <i class="fa-solid fa-circle-check"></i> Fully Insured & Qualified
+                    </div>
+                </div>
+                <div class="equipment-text-content">
+                    <span class="section-tag">Qualified & Safe</span>
+                    <h2 class="section-title">Commercial-Grade Equipment & Safety First</h2>
+                    <p>At **Painted by Rangel**, we don't cut corners. High-reach jobs are completed using professional access equipment like scissor lifts and cherry pickers, ensuring absolute safety for our crew and your property.</p>
+                    
+                    <ul class="features-list">
+                        <li>
+                            <span class="list-icon"><i class="fa-solid fa-circle-check"></i></span>
+                            <div>
+                                <strong>Safety & Access:</strong> Use of high-reach scissor lifts for tall exterior and commercial projects.
+                            </div>
+                        </li>
+                        <li>
+                            <span class="list-icon"><i class="fa-solid fa-circle-check"></i></span>
+                            <div>
+                                <strong>Experienced Team:</strong> NZ standards compliant prep-work and application methods.
+                            </div>
+                        </li>
+                        <li>
+                            <span class="list-icon"><i class="fa-solid fa-circle-check"></i></span>
+                            <div>
+                                <strong>Guaranteed Protection:</strong> Heavy tarps, tape containment, and dustless sanding.
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="equipment-cta">
+                        <a href="#contact" class="btn btn-primary">Book Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Portfólio / Gallery -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">Recent Work</span>
+                <h2 class="section-title">Project Gallery</h2>
+                <p class="section-subtitle">Real photos of work completed by Rangel in NZ suburbs.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="exterior-painting">Exterior Painting</button>
+                <button class="filter-btn" data-filter="interior-painting">Interior Painting</button>
+                <button class="filter-btn" data-filter="gib-plastering">GIB Fixing & Plastering</button>
+                <button class="filter-btn" data-filter="roof-painting">Roof Painting & Maintenance</button>
+                <button class="filter-btn" data-filter="house-washing">House Washing & Mould Treatment</button>
+                <button class="filter-btn" data-filter="metal-joinery">Metal / Joinery Spray Painting</button>
+                <button class="filter-btn" data-filter="all">Show All</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                
+                <!-- === 1. EXTERIOR PAINTING === -->
+                <!-- Before/After Image Slider Item -->
+                <div class="gallery-item comparison-item" data-category="exterior-painting">
+                    <div class="comparison-slider-inner">
+                        <button class="slider-zoom-btn" aria-label="Zoom comparison"><i class="fa-solid fa-expand"></i></button>
+                        <!-- Before Image -->
+                        <div class="comparison-image comparison-before">
+                            <img src="assets/gallery-before.jpg" alt="Before Exterior Painting">
+                            <span class="comparison-label label-before">Before</span>
+                        </div>
+                        <!-- After Image -->
+                        <div class="comparison-image comparison-after">
+                            <img src="assets/gallery-after.jpg" alt="After Exterior Painting">
+                            <span class="comparison-label label-after">After</span>
+                        </div>
+                        <!-- Invisible slider input -->
+                        <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                        <!-- Handle -->
+                        <div class="comparison-handle">
+                            <div class="handle-line"></div>
+                            <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                            <div class="handle-line"></div>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Exterior Weatherboard Transformation</h4>
+                        <p>Drag slider to see Before & After</p>
+                    </div>
+                </div>
+
+                <!-- Exterior Weatherboard -->
+                <div class="gallery-item" data-category="exterior-painting">
+                    <img src="assets/exterior-after.jpg" alt="Commercial Exterior Paint Finish">
+                    <div class="gallery-overlay">
+                        <h4>Exterior Weatherboard</h4>
+                        <p>Modern grey & white exterior painting</p>
+                    </div>
+                </div>
+
+                <!-- Exterior Wall -->
+                <div class="gallery-item" data-category="exterior-painting">
+                    <img src="assets/exterior-wall.jpg" alt="Contrasting brick and wood painting">
+                    <div class="gallery-overlay">
+                        <h4>Cladding & Foundation</h4>
+                        <p>Dark charcoal brick bottom with white siding</p>
+                    </div>
+                </div>
+
+                <!-- High Reach Equipment -->
+                <div class="gallery-item hidden-project" data-category="exterior-painting">
+                    <img src="assets/commercial-painting.jpg" alt="Scissor lift on painting job site">
+                    <div class="gallery-overlay">
+                        <h4>High-Access Projects</h4>
+                        <p>Commercial building prep-work with access machinery</p>
+                    </div>
+                </div>
+
+                <!-- Weathershield Long Life Protection -->
+                <div class="gallery-item hidden-project" data-category="exterior-painting">
+                    <img src="assets/gallery-weathershield.png" alt="Weathershield Long Life Protection">
+                    <div class="gallery-overlay">
+                        <h4>Weathershield Protection</h4>
+                        <p>Long-life premium exterior painting</p>
+                    </div>
+                </div>
+
+                <!-- Spray Finish Garage -->
+                <div class="gallery-item hidden-project" data-category="exterior-painting">
+                    <img src="assets/gallery-spray-garage.png" alt="Airless Spray Finish Garage">
+                    <div class="gallery-overlay">
+                        <h4>Flawless Spray Finish</h4>
+                        <p>Airless spray painting for metal garage doors</p>
+                    </div>
+                </div>
+
+                <!-- Cedar Cladding Finish -->
+                <div class="gallery-item hidden-project" data-category="exterior-painting">
+                    <img src="assets/gallery-cedar-finish-raw.jpg" alt="Premium Cedar Cladding Finish">
+                    <div class="gallery-overlay">
+                        <h4>Premium Cedar Cladding</h4>
+                        <p>Protective stain & finish for cedar walls</p>
+                    </div>
+                </div>
+
+                <!-- Stain Spray Fence -->
+                <div class="gallery-item hidden-project" data-category="exterior-painting">
+                    <img src="assets/gallery-fence-stain.jpg" alt="Stain Spray Finish Fence">
+                    <div class="gallery-overlay">
+                        <h4>Wood Fence Staining</h4>
+                        <p>Stain spray finish for timber fences</p>
+                    </div>
+                </div>
+
+                <!-- Commercial Grey Cladding -->
+                <div class="gallery-item hidden-project" data-category="exterior-painting">
+                    <img src="assets/gallery-commercial-grey.jpg" alt="Commercial Cladding Spray Finish">
+                    <div class="gallery-overlay">
+                        <h4>Commercial Cladding Paint</h4>
+                        <p>Modern dark panel cladding spray painting</p>
+                    </div>
+                </div>
+
+                <!-- Commercial Office Exterior -->
+                <div class="gallery-item hidden-project" data-category="exterior-painting">
+                    <img src="assets/gallery-office-grey.jpg" alt="Commercial Office Exterior Paint">
+                    <div class="gallery-overlay">
+                        <h4>Modern Office Exterior</h4>
+                        <p>Fresh dark panels and white brick trim finish</p>
+                    </div>
+                </div>
+
+                <!-- Commercial Warehouse Siding -->
+                <div class="gallery-item hidden-project" data-category="exterior-painting">
+                    <img src="assets/gallery-warehouse-beige.jpg" alt="Commercial Warehouse Siding Paint">
+                    <div class="gallery-overlay">
+                        <h4>Warehouse & Siding</h4>
+                        <p>Exterior metal siding painting & prep</p>
+                    </div>
+                </div>
+
+
+                <!-- === 2. INTERIOR PAINTING === -->
+                <!-- Interior Before/After Image Slider Item -->
+                <div class="gallery-item comparison-item" data-category="interior-painting">
+                    <div class="comparison-slider-inner">
+                        <button class="slider-zoom-btn" aria-label="Zoom comparison"><i class="fa-solid fa-expand"></i></button>
+                        <!-- Before Image -->
+                        <div class="comparison-image comparison-before">
+                            <img src="assets/interior-before.png" alt="Before Interior Painting">
+                            <span class="comparison-label label-before">Before</span>
+                        </div>
+                        <!-- After Image -->
+                        <div class="comparison-image comparison-after">
+                            <img src="assets/interior-after.png" alt="After Interior Painting">
+                            <span class="comparison-label label-after">After</span>
+                        </div>
+                        <!-- Invisible slider input -->
+                        <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                        <!-- Handle -->
+                        <div class="comparison-handle">
+                            <div class="handle-line"></div>
+                            <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                            <div class="handle-line"></div>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Living Room Transformation</h4>
+                        <p>Drag slider to see Before & After</p>
+                    </div>
+                </div>
+
+                <!-- Interior Living Room -->
+                <div class="gallery-item" data-category="interior-painting">
+                    <img src="assets/interior-painting.png" alt="Freshly painted sage green accent wall">
+                    <div class="gallery-overlay">
+                        <h4>Interior Living Room</h4>
+                        <p>Sage green matte premium feature wall</p>
+                    </div>
+                </div>
+
+                <!-- Interior Wall Fireplace Cutout -->
+                <div class="gallery-item hidden-project" data-category="interior-painting">
+                    <img src="assets/gallery-interior-fireplace.png" alt="Interior wall paint prep work">
+                    <div class="gallery-overlay">
+                        <h4>Interior Wall Prep</h4>
+                        <p>Clean modern finish on living room walls</p>
+                    </div>
+                </div>
+
+                <!-- Ceiling White Raw -->
+                <div class="gallery-item hidden-project" data-category="interior-painting">
+                    <img src="assets/gallery-ceiling-white-raw.png" alt="Finished white ceiling and walls">
+                    <div class="gallery-overlay">
+                        <h4>Ceiling Paint Prep & Finish</h4>
+                        <p>Professional flat white ceiling painting</p>
+                    </div>
+                </div>
+
+                <!-- Ceiling White Ad -->
+                <div class="gallery-item hidden-project" data-category="interior-painting">
+                    <img src="assets/gallery-ceiling-white-ad.png" alt="Dulux Ceiling White Finish banner">
+                    <div class="gallery-overlay">
+                        <h4>Dulux Ceiling White</h4>
+                        <p>Smooth, clean flat finish for ceilings</p>
+                    </div>
+                </div>
+
+
+                <!-- === 3. GIB FIXING & PLASTERING === -->
+                <!-- GIB Plastering Before/After Image Slider Item -->
+                <div class="gallery-item comparison-item" data-category="gib-plastering">
+                    <div class="comparison-slider-inner">
+                        <button class="slider-zoom-btn" aria-label="Zoom comparison"><i class="fa-solid fa-expand"></i></button>
+                        <!-- Before Image -->
+                        <div class="comparison-image comparison-before">
+                            <img src="assets/gib-before.png" alt="Before GIB Plastering & Jointing">
+                            <span class="comparison-label label-before">Before</span>
+                        </div>
+                        <!-- After Image -->
+                        <div class="comparison-image comparison-after">
+                            <img src="assets/gib-after.png" alt="After GIB Plastering & Coating">
+                            <span class="comparison-label label-after">After</span>
+                        </div>
+                        <!-- Invisible slider input -->
+                        <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                        <!-- Handle -->
+                        <div class="comparison-handle">
+                            <div class="handle-line"></div>
+                            <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                            <div class="handle-line"></div>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Plastering & Painting Finish</h4>
+                        <p>Drag slider to see Before & After</p>
+                    </div>
+                </div>
+
+                <!-- GIB Plastering -->
+                <div class="gallery-item" data-category="gib-plastering">
+                    <img src="assets/gib-plastering.png" alt="Ceiling plastering and smoothing">
+                    <div class="gallery-overlay">
+                        <h4>GIB Plastering</h4>
+                        <p>Smooth professional GIB fixing & ceiling finish</p>
+                    </div>
+                </div>
+
+                <!-- GIB Fireplace Board Wall -->
+                <div class="gallery-item hidden-project" data-category="gib-plastering">
+                    <img src="assets/gallery-gib-fireplace.png" alt="GIB board installed on fireplace wall">
+                    <div class="gallery-overlay">
+                        <h4>GIB Board Installation</h4>
+                        <p>Drywall lining and fireplace surround setup</p>
+                    </div>
+                </div>
+
+                <!-- GIB Wall with Window -->
+                <div class="gallery-item hidden-project" data-category="gib-plastering">
+                    <img src="assets/gallery-gib-wall-window.jpg" alt="Taped drywall joints around windows">
+                    <div class="gallery-overlay">
+                        <h4>Joint Taping & Plastering</h4>
+                        <p>Taped GIB board joints ready for second coat</p>
+                    </div>
+                </div>
+
+                <!-- GIB Hallway Taped Joints -->
+                <div class="gallery-item hidden-project" data-category="gib-plastering">
+                    <img src="assets/gallery-gib-hallway.png" alt="Hallway GIB joint taping ready for plastering">
+                    <div class="gallery-overlay">
+                        <h4>Hallway GIB Prep</h4>
+                        <p>Taping and plastering hallway joints</p>
+                    </div>
+                </div>
+
+                <!-- GIB Hand Taping close-up -->
+                <div class="gallery-item hidden-project" data-category="gib-plastering">
+                    <img src="assets/gallery-gib-taping.png" alt="Plasterer applying joint tape to GIB wall">
+                    <div class="gallery-overlay">
+                        <h4>Hand Taping Joints</h4>
+                        <p>Applying paper joint tape for crack prevention</p>
+                    </div>
+                </div>
+
+                <!-- GIB Plastering Knife close-up -->
+                <div class="gallery-item hidden-project" data-category="gib-plastering">
+                    <img src="assets/gallery-gib-plastering-knife.png" alt="Plasterer applying joint compound to drywall joint">
+                    <div class="gallery-overlay">
+                        <h4>Applying Joint Compound</h4>
+                        <p>Second coat application for ultra-smooth wall joint</p>
+                    </div>
+                </div>
+
+
+                <!-- === 4. ROOF PAINTING & MAINTENANCE === -->
+                <!-- Roof Before/After Image Slider Item -->
+                <div class="gallery-item comparison-item" data-category="roof-painting">
+                    <div class="comparison-slider-inner">
+                        <button class="slider-zoom-btn" aria-label="Zoom comparison"><i class="fa-solid fa-expand"></i></button>
+                        <!-- Before Image -->
+                        <div class="comparison-image comparison-before">
+                            <img src="assets/roof-before.jpg" alt="Before Roof Painting & Restoration">
+                            <span class="comparison-label label-before">Before</span>
+                        </div>
+                        <!-- After Image -->
+                        <div class="comparison-image comparison-after">
+                            <img src="assets/roof-after.jpg" alt="After Roof Painting & Restoration">
+                            <span class="comparison-label label-after">After</span>
+                        </div>
+                        <!-- Invisible slider input -->
+                        <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                        <!-- Handle -->
+                        <div class="comparison-handle">
+                            <div class="handle-line"></div>
+                            <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                            <div class="handle-line"></div>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Roof Restoration</h4>
+                        <p>Drag slider to see Before & After</p>
+                    </div>
+                </div>
+
+                <!-- Roof 3-Stage Progression Card -->
+                <div class="gallery-item stage-3-card" data-category="roof-painting">
+                    <div class="stage-3-container">
+                        <button class="slider-zoom-btn" aria-label="Zoom progression"><i class="fa-solid fa-expand"></i></button>
+                        <!-- Stage Images -->
+                        <div class="stage-image active" data-stage="before">
+                            <img src="assets/roof-stage-before.jpg" alt="Roof Before Restoration">
+                            <span class="stage-label">Before</span>
+                        </div>
+                        <div class="stage-image" data-stage="cleaned">
+                            <img src="assets/roof-stage-cleaned.jpg" alt="Roof After Cleaning">
+                            <span class="stage-label">After Cleaning</span>
+                        </div>
+                        <div class="stage-image" data-stage="painted">
+                            <img src="assets/roof-stage-painted.jpg" alt="Roof After Painting">
+                            <span class="stage-label">After Painting</span>
+                        </div>
+                        
+                        <!-- Navigation Tabs -->
+                        <div class="stage-tabs">
+                            <button class="stage-tab-btn active" data-target="before">Before</button>
+                            <button class="stage-tab-btn" data-target="cleaned">After Cleaning</button>
+                            <button class="stage-tab-btn" data-target="painted">After Painting</button>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>3-Stage Roof Progression</h4>
+                        <p>Hover or click tabs to see progression</p>
+                    </div>
+                </div>
+
+
+                <!-- === 5. HOUSE WASHING & MOLD TREATMENT === -->
+                <!-- House Washing Before/After Image Slider Item -->
+                <div class="gallery-item comparison-item" data-category="house-washing">
+                    <div class="comparison-slider-inner">
+                        <button class="slider-zoom-btn" aria-label="Zoom comparison"><i class="fa-solid fa-expand"></i></button>
+                        <!-- Before Image -->
+                        <div class="comparison-image comparison-before">
+                            <img src="assets/wash-before.png" alt="Before House Soft Wash & Mold Treatment">
+                            <span class="comparison-label label-before">Before</span>
+                        </div>
+                        <!-- After Image -->
+                        <div class="comparison-image comparison-after">
+                            <img src="assets/wash-after.jpg" alt="After House Soft Wash & Mold Treatment">
+                            <span class="comparison-label label-after">After</span>
+                        </div>
+                        <!-- Invisible slider input -->
+                        <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                        <!-- Handle -->
+                        <div class="comparison-handle">
+                            <div class="handle-line"></div>
+                            <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                            <div class="handle-line"></div>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>House Wash Transformation</h4>
+                        <p>Drag slider to see Before & After</p>
+                    </div>
+                </div>
+
+                <!-- Driveway Cleaning -->
+                <div class="gallery-item" data-category="house-washing">
+                    <img src="assets/uploaded_driveway_wash.png" alt="Driveway and path cleaning">
+                    <div class="gallery-overlay">
+                        <h4>Driveway Cleaning</h4>
+                        <p>High-pressure driveway wash</p>
+                    </div>
+                </div>
+
+                <!-- House Soft Washing -->
+                <div class="gallery-item hidden-project" data-category="house-washing">
+                    <img src="assets/house-washing.jpg" alt="Soft wash house siding cleaning">
+                    <div class="gallery-overlay">
+                        <h4>House Soft Washing</h4>
+                        <p>Gentle exterior wall & siding washing</p>
+                    </div>
+                </div>
+
+                <!-- Commercial Cladding Wash -->
+                <div class="gallery-item hidden-project" data-category="house-washing">
+                    <img src="assets/gallery-commercial-wash.png" alt="Commercial metal cladding power washing">
+                    <div class="gallery-overlay">
+                        <h4>Commercial Cladding Wash</h4>
+                        <p>High-pressure industrial cladding cleaning</p>
+                    </div>
+                </div>
+
+                <!-- Residential Wall Soft Wash -->
+                <div class="gallery-item hidden-project" data-category="house-washing">
+                    <img src="assets/gallery-residential-wash.png" alt="Stucco wall soft wash mold treatment">
+                    <div class="gallery-overlay">
+                        <h4>Residential Wall Wash</h4>
+                        <p>Soft wash and mold treatment for stucco walls</p>
+                    </div>
+                </div>
+
+
+                <!-- === 6. METAL / JOINERY SPRAY PAINTING === -->
+                <!-- Metal/Joinery Before/After Image Slider Item -->
+                <div class="gallery-item comparison-item" data-category="metal-joinery">
+                    <div class="comparison-slider-inner">
+                        <button class="slider-zoom-btn" aria-label="Zoom comparison"><i class="fa-solid fa-expand"></i></button>
+                        <!-- Before Image -->
+                        <div class="comparison-image comparison-before">
+                            <img src="assets/joinery-before.jpg" alt="Before Metal Joinery Spray Painting">
+                            <span class="comparison-label label-before">Before</span>
+                        </div>
+                        <!-- After Image -->
+                        <div class="comparison-image comparison-after">
+                            <img src="assets/joinery-after.jpg" alt="After Metal Joinery Spray Painting">
+                            <span class="comparison-label label-after">After</span>
+                        </div>
+                        <!-- Invisible slider input -->
+                        <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                        <!-- Handle -->
+                        <div class="comparison-handle">
+                            <div class="handle-line"></div>
+                            <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                            <div class="handle-line"></div>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Metal Spray Painting</h4>
+                        <p>Drag slider to see Before & After</p>
+                    </div>
+                </div>
+
+                <!-- Metal/Joinery Before/After Image Slider Item 2 -->
+                <div class="gallery-item comparison-item" data-category="metal-joinery">
+                    <div class="comparison-slider-inner">
+                        <button class="slider-zoom-btn" aria-label="Zoom comparison"><i class="fa-solid fa-expand"></i></button>
+                        <!-- Before Image -->
+                        <div class="comparison-image comparison-before">
+                            <img src="assets/joinery-before-2.jpg" alt="Before Metal Joinery Masking & Prep">
+                            <span class="comparison-label label-before">Before</span>
+                        </div>
+                        <!-- After Image -->
+                        <div class="comparison-image comparison-after">
+                            <img src="assets/joinery-after-2.jpg" alt="After Metal Joinery Spray Painting Finished">
+                            <span class="comparison-label label-after">After</span>
+                        </div>
+                        <!-- Invisible slider input -->
+                        <input type="range" class="comparison-range" min="0" max="100" value="50" aria-label="Before/after comparison slider">
+                        <!-- Handle -->
+                        <div class="comparison-handle">
+                            <div class="handle-line"></div>
+                            <div class="handle-btn"><i class="fa-solid fa-arrows-left-right"></i></div>
+                            <div class="handle-line"></div>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Window Joinery Spray Finish</h4>
+                        <p>Drag slider to see Prep vs Finished</p>
+                    </div>
+                </div>
+
+                <!-- Spray Finish Joinery Flyer Card -->
+                <div class="gallery-item hidden-project" data-category="metal-joinery">
+                    <img src="assets/gallery-spray-joinery-ad.png" alt="Spray Finish Flawless Results Flyer">
+                    <div class="gallery-overlay">
+                        <h4>Expert Spray Finishing</h4>
+                        <p>Flawless results for garage doors & metal joinery</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- View More Button Container -->
+            <div id="view-more-container" class="text-center" style="margin-top: 40px; display: none;">
+                <button id="view-more-btn" class="btn btn-secondary">View More Projects <i class="fa-solid fa-chevron-down"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Carousel Section -->
+    <section class="testimonials-section">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <span class="section-tag">Reviews</span>
+                <h2 class="section-title">What Kiwi Clients Say</h2>
+            </div>
+
+            <div class="carousel-container">
+                <div class="testimonial-carousel" id="testimonial-carousel">
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide active">
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-quote">"Rangel did an amazing job painting our weatherboards and cleaning the roof. The preparation was thorough, and the finish is flawless. Very tidy work, completed on time in Papamoa."</p>
+                        <h4 class="client-name">Liam & Kelly</h4>
+                        <p class="client-location">Papamoa</p>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide">
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-quote">"We needed GIB fixing, plastering, and interior painting done after a renovation. Rangel's team in Tauranga was top-notch. The walls are perfectly smooth and the paint finish looks excellent."</p>
+                        <h4 class="client-name">Alister M.</h4>
+                        <p class="client-location">Tauranga</p>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="testimonial-slide">
+                        <div class="rating-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-quote">"Excellent service for our warehouse roof paint and house wash in Mt Maunganui. They also sprayed our metal joinery and garage doors. Top job, very professional."</p>
+                        <h4 class="client-name">Sarah G.</h4>
+                        <p class="client-location">Mount Maunganui</p>
+                    </div>
+                </div>
+
+                <div class="carousel-nav">
+                    <button class="carousel-btn" id="carousel-prev"><i class="fa-solid fa-arrow-left"></i></button>
+                    <div class="carousel-dots" id="carousel-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <button class="carousel-btn" id="carousel-next"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-container">
+            <div class="grid-two-cols align-center">
+                <div class="contact-info">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2 class="section-title">Let's Discuss <br>Your Project</h2>
+                    <p class="contact-desc">Ready to restore your roof, wash your house, or repaint your home? Contact us directly through any of our channels.</p>
+                </div>
+
+                <div class="contact-buttons-grid">
+                    <a href="tel:0211547964" class="contact-btn contact-btn-phone">
+                        <i class="fa-solid fa-phone"></i> Call / Text
+                    </a>
+                    <a href="https://wa.me/64211547964" target="_blank" class="contact-btn contact-btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="mailto:paintedbyrangel@gmail.com" class="contact-btn contact-btn-email">
+                        <i class="fa-solid fa-envelope"></i> Email Us
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61578635142675" target="_blank" class="contact-btn contact-btn-facebook">
+                        <i class="fa-brands fa-facebook"></i> Facebook
+                    </a>
+                    <a href="https://m.me/61578635142675" target="_blank" class="contact-btn contact-btn-messenger">
+                        <i class="fa-brands fa-facebook-messenger"></i> Messenger
+                    </a>
+                    <a href="https://www.instagram.com/paintedbyrangel/" target="_blank" class="contact-btn contact-btn-instagram">
+                        <i class="fa-brands fa-instagram"></i> Instagram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo-img-link" style="margin-bottom: 20px;">
+                    <img src="assets/new_logo.jpg" alt="Painted by Rangel Logo" class="logo-img">
+                </a>
+                <p>Premium craftsmanship in residential and commercial painting, roof maintenance, washing and joinery spray painting in Tauranga, Mount Maunganui, Papamoa, and the Bay of Plenty.</p>
+                <div class="footer-credentials" style="margin-top: 15px; margin-bottom: 20px; font-size: 0.85rem; color: var(--color-text-secondary); display: flex; flex-wrap: wrap; gap: 15px;">
+                    <span><i class="fa-solid fa-circle-check" style="color: var(--color-accent-blue);"></i> GST Registered</span>
+                    <span><i class="fa-solid fa-circle-check" style="color: var(--color-accent-blue);"></i> Dulux Accredited Painter</span>
+                    <span><i class="fa-solid fa-circle-check" style="color: var(--color-accent-blue);"></i> Fully Insured</span>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61578635142675" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://wa.me/64211547964" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="mailto:paintedbyrangel@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-services">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="#services">Exterior Painting</a></li>
+                    <li><a href="#services">Interior Painting</a></li>
+                    <li><a href="#services">GIB Fixing & Plastering</a></li>
+                    <li><a href="#services">Roof Painting & Maintenance</a></li>
+                    <li><a href="#services">House Washing & Mould Treatment</a></li>
+                    <li><a href="#services">Metal / Joinery Spray Painting</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <a href="tel:0211547964"><i class="fa-solid fa-phone"></i> 021 154 7964</a>
+                <a href="mailto:paintedbyrangel@gmail.com"><i class="fa-solid fa-envelope"></i> paintedbyrangel@gmail.com</a>
+                <p><i class="fa-solid fa-clock"></i> Mon - Sat: 7:30 AM - 6:00 PM</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 Painted by Rangel. All rights reserved. | Professional Painting & Wash Services NZ.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox-modal">
+        <div class="lightbox-toolbar">
+            <button id="lightbox-zoom-in" class="lightbox-toolbar-btn" aria-label="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+            <button id="lightbox-zoom-out" class="lightbox-toolbar-btn" aria-label="Zoom Out" disabled><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+            <span class="lightbox-close">&times;</span>
+        </div>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="lightbox-media-wrapper">
+            <img class="lightbox-content" id="lightbox-img" alt="Enlarged gallery view">
+            <div id="lightbox-slider-content" class="lightbox-slider-content"></div>
+        </div>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+</html>
